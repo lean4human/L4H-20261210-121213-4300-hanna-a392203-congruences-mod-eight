@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121213-4300-hanna-a392203-congruences-mod-eight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{k\\ge 2}a(k)x^k\\in\\mathbb{Z}[[x]]$ satisfy\n$$\nA\\bigl(x-A(x)\\bigr)=x^2+xA(x).\n$$\nShow that such a series exists and that every such series satisfies Hanna’s conjectured congruences\n$$\na(2n)\\equiv 1\\pmod{8},\\qquad a(2n+1)\\equiv 3\\pmod{8}\n\\qquad\\text{for every integer }n\\ge 1.\n$$",
+          "title": "Hanna’s modulo 8 congruence conjecture for OEIS A392203",
+          "value": "The congruences identify the full reduction of $A(x)$ in $(\\mathbb{Z}/8\\mathbb{Z})[[x]]$ as the rational series $(x^2+3x^3)/(1-x^2)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{k\\ge 2}a(k)x^k\\in\\mathbb{Z}[[x]]$ 满足\n$$\nA\\bigl(x-A(x)\\bigr)=x^2+xA(x).\n$$\n证明这样的级数存在，并证明每个这样的级数都满足 Hanna 猜想的两条同余式。对任意整数 $n\\ge 1$，有\n$$\na(2n)\\equiv 1\\pmod{8},\\qquad a(2n+1)\\equiv 3\\pmod{8}.\n$$",
+          "title": "Hanna 关于 OEIS A392203 的模 8 同余猜想",
+          "value": "这两条同余式把 $A(x)$ 逐系数模 $8$ 约化后所得的整个级数刻画为 $(\\mathbb{Z}/8\\mathbb{Z})[[x]]$ 中的有理级数 $(x^2+3x^3)/(1-x^2)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A392203, sole COMMENTS line (archived HTML line 200), “It appears that a(2*n) == 1 (mod 8) and a(2*n+1) == 3 (mod 8) for n >= 1.” The FORMULA preamble and (1) give the normalized generating series and defining equation (lines 241 and 243). OFFSET starts at 2 (line 184). AUTHOR credits Paul D. Hanna, January 3, 2026 (line 367).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring formally proves existence and both congruences in D5.S1.Recurrence.Invariants.HannaShiftSquareModEight.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "4283f45c39a1701c6a7540132fd89f0f44bd2611",
+        "sha256": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f"
+      },
+      "state": "preparing",
+      "target_digest": "10eb3ed4e29f94cc34da4138457d2012abb2f37d01e0c5b1a0332ceca881e544"
+    }
+  }
 }
