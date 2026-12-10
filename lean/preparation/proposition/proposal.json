@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A$ has integer coefficients with $[x^0]A=[x^1]A=0$.",
+      "id": "normalized-integer-series",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA\\bigl(x-A(x)\\bigr)=x^2+xA(x).\n$$",
+      "id": "formal-substitution-equation",
+      "lean_fragment": "A.subst (X - A) = X ^ 2 + X * A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are ordinary coefficients, $a(k)=[x^k]A$.",
+      "id": "ordinary-coefficient",
+      "lean_fragment": "coeff (2 * n) A % 8 = 1 ∧ coeff (2 * n + 1) A % 8 = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that such a series exists",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, hannaA392203IsSolution A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n)\\equiv 1\\pmod{8},\\qquad a(2n+1)\\equiv 3\\pmod{8}\n\\qquad\\text{for every integer }n\\ge 1.",
+      "id": "even-index-congruence",
+      "lean_fragment": "∀ A : PowerSeries ℤ, hannaA392203IsSolution A → ∀ n : ℕ, 1 ≤ n →\n      coeff (2 * n) A % 8 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n+1)\\equiv 3\\pmod{8}\n\\qquad\\text{for every integer }n\\ge 1.",
+      "id": "odd-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      coeff (2 * n) A % 8 = 1 ∧ coeff (2 * n + 1) A % 8 = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4283f45c39a1701c6a7540132fd89f0f44bd2611",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the normalization, makes existence explicit, and states both arithmetic conclusions for every integer formal solution at every index in the source range.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A392203, whose AUTHOR field dates the entry to January 3, 2026. TrureTuring later supplies a formal proof at the pinned declaration HannaShiftSquareModEight.result.",
+      "motivation": "The conjecture predicts that the coefficients of the implicitly defined integer series take residues 1 and 3 modulo 8 at all even and odd degrees from degree two. These residues determine the entire reduction of the normalized series.",
+      "statement": "Let $A(x)=\\sum_{k\\ge 2}a(k)x^k\\in\\mathbb{Z}[[x]]$ satisfy\n$$\nA\\bigl(x-A(x)\\bigr)=x^2+xA(x).\n$$\nShow that such a series exists and that every such series satisfies Hanna’s conjectured congruences\n$$\na(2n)\\equiv 1\\pmod{8},\\qquad a(2n+1)\\equiv 3\\pmod{8}\n\\qquad\\text{for every integer }n\\ge 1.\n$$",
+      "title": "Hanna’s modulo 8 congruence conjecture for OEIS A392203"
+    },
+    "zh": {
+      "contribution": "冻结目标明确正规化及整数形式幂级数的存在性，并对每个满足定义方程的解和原文范围内的每个下标陈述两条同余。",
+      "credit": "原猜想见 Paul D. Hanna 署名的 OEIS 条目 A392203，AUTHOR 栏记载条目日期为 2026 年 1 月 3 日。TrureTuring 的固定声明 HannaShiftSquareModEight.result 给出后续形式化证明。",
+      "motivation": "这项猜想给出隐式定义的整数形式幂级数从二次项起的系数规律。偶次项模 8 余 1，奇次项模 8 余 3，这两类余数确定了该正规化级数逐系数模 8 的全部结果。",
+      "statement": "设 $A(x)=\\sum_{k\\ge 2}a(k)x^k\\in\\mathbb{Z}[[x]]$ 满足\n$$\nA\\bigl(x-A(x)\\bigr)=x^2+xA(x).\n$$\n证明这样的级数存在，并证明每个这样的级数都满足 Hanna 猜想的两条同余式。对任意整数 $n\\ge 1$，有\n$$\na(2n)\\equiv 1\\pmod{8},\\qquad a(2n+1)\\equiv 3\\pmod{8}.\n$$",
+      "title": "Hanna 关于 OEIS A392203 的模 8 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121213-4300-hanna-a392203-congruences-mod-eight",
+  "review_scope": {
+    "boundary_cases": "The hypotheses fix degrees 0 and 1 to zero. The first pair of congruences is at degrees 2 and 3 when n is one, matching OFFSET and EXAMPLE.",
+    "correspondence": {
+      "conclusion": "There exists such a normalized integer series. For every such series the coefficients at 2n and 2n+1 have respective residues 1 and 3 modulo 8.",
+      "correspondence": "The two coefficient equalities express the normalization, subst expresses composition, and integer remainder expresses congruence modulo positive eight. Naturals at least one and integers at least one index the same terms.",
+      "definitions": "The ordinary coefficients of A are integers. A begins in degree two, and A is formally composed with x minus A in the defining identity.",
+      "hypotheses": "A has zero constant and linear coefficients and satisfies the stated formal series identity. Every tested index is at least one.",
+      "reviewer": "site-review-cSMOZ1jYpTOdhZHeEX7HU235vCKo6PqWyYiJ1X3ilK4",
+      "scope": "The installed proposition covers the complete two-part OEIS comment. Existence makes the series assumption explicit. The comment is Hanna’s, and the subsequent formal proof is by TrureTuring.",
+      "source_statement": "A392203 COMMENTS conjectures both residue classes for every n at least one. The FORMULA preamble and equation (1) specify the series."
+    },
+    "dependencies": "The frozen target imports Mathlib power series substitution. The proof citation uses the pinned TrureTuring theorem after unfolding the identical solution predicates.",
+    "domains": "The carrier is PowerSeries ℤ. The coefficient degrees are natural numbers with n at least one, equivalent to the positive integer indexing of the source.",
+    "nonvacuity": "Existence is a separate conjunct using the same solution predicate. It ensures the congruence statement applies to an inhabited class of integer formal series.",
+    "preparer": "site-publication-4283f45c39a1701c6a7540132fd89f0f44bd2611",
+    "reviewer": "site-review-cSMOZ1jYpTOdhZHeEX7HU235vCKo6PqWyYiJ1X3ilK4",
+    "source_sha256": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f",
+    "target_digest": "10eb3ed4e29f94cc34da4138457d2012abb2f37d01e0c5b1a0332ceca881e544"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A392203, sole COMMENTS line (archived HTML line 200), “It appears that a(2*n) == 1 (mod 8) and a(2*n+1) == 3 (mod 8) for n >= 1.” The FORMULA preamble and (1) give the normalized generating series and defining equation (lines 241 and 243). OFFSET starts at 2 (line 184). AUTHOR credits Paul D. Hanna, January 3, 2026 (line 367).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring formally proves existence and both congruences in D5.S1.Recurrence.Invariants.HannaShiftSquareModEight.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "4283f45c39a1701c6a7540132fd89f0f44bd2611",
+    "sha256": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f"
+  },
+  "source_digest": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f",
+  "sources": {
+    "README.md": {
+      "sha256": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\ndef hannaA392203IsSolution (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 0 ∧ A.subst (X - A) = X ^ 2 + X * A\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, hannaA392203IsSolution A) ∧\n    ∀ A : PowerSeries ℤ, hannaA392203IsSolution A → ∀ n : ℕ, 1 ≤ n →\n      coeff (2 * n) A % 8 = 1 ∧ coeff (2 * n + 1) A % 8 = 3\n",
+    "state": "preparing",
+    "target_digest": "10eb3ed4e29f94cc34da4138457d2012abb2f37d01e0c5b1a0332ceca881e544"
+  },
+  "target_id": "proposition"
+}
