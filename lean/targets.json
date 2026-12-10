@@ -24,6 +24,30 @@
           "value": "这两条同余式把 $A(x)$ 逐系数模 $8$ 约化后所得的整个级数刻画为 $(\\mathbb{Z}/8\\mathbb{Z})[[x]]$ 中的有理级数 $(x^2+3x^3)/(1-x^2)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses fix degrees 0 and 1 to zero. The first pair of congruences is at degrees 2 and 3 when n is one, matching OFFSET and EXAMPLE.",
+        "correspondence": {
+          "conclusion": "There exists such a normalized integer series. For every such series the coefficients at 2n and 2n+1 have respective residues 1 and 3 modulo 8.",
+          "correspondence": "The two coefficient equalities express the normalization, subst expresses composition, and integer remainder expresses congruence modulo positive eight. Naturals at least one and integers at least one index the same terms.",
+          "definitions": "The ordinary coefficients of A are integers. A begins in degree two, and A is formally composed with x minus A in the defining identity.",
+          "hypotheses": "A has zero constant and linear coefficients and satisfies the stated formal series identity. Every tested index is at least one.",
+          "reviewer": "site-review-cSMOZ1jYpTOdhZHeEX7HU235vCKo6PqWyYiJ1X3ilK4",
+          "scope": "The installed proposition covers the complete two-part OEIS comment. Existence makes the series assumption explicit. The comment is Hanna’s, and the subsequent formal proof is by TrureTuring.",
+          "source_statement": "A392203 COMMENTS conjectures both residue classes for every n at least one. The FORMULA preamble and equation (1) specify the series."
+        },
+        "dependencies": "The frozen target imports Mathlib power series substitution. The proof citation uses the pinned TrureTuring theorem after unfolding the identical solution predicates.",
+        "domains": "The carrier is PowerSeries ℤ. The coefficient degrees are natural numbers with n at least one, equivalent to the positive integer indexing of the source.",
+        "evidence": {
+          "audit_sha256": "ff7779abe2d2c1e357628c55f2f138bcbed549b2a6826c80d14b67765b8726c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4e7368bf85545f574e12866a205760f279d2fddbce014e1a8116e5d8f7baf6e"
+        },
+        "nonvacuity": "Existence is a separate conjunct using the same solution predicate. It ensures the congruence statement applies to an inhabited class of integer formal series.",
+        "preparer": "site-publication-4283f45c39a1701c6a7540132fd89f0f44bd2611",
+        "reviewer": "site-review-cSMOZ1jYpTOdhZHeEX7HU235vCKo6PqWyYiJ1X3ilK4",
+        "source_sha256": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f",
+        "target_digest": "10eb3ed4e29f94cc34da4138457d2012abb2f37d01e0c5b1a0332ceca881e544"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4283f45c39a1701c6a7540132fd89f0f44bd2611",
         "sha256": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10eb3ed4e29f94cc34da4138457d2012abb2f37d01e0c5b1a0332ceca881e544"
     }
   }
