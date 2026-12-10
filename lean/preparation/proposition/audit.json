@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degrees zero and one are fixed separately by normalization. The first degree allowed a nonzero coefficient is two.",
+      "clause": "normalized-integer-series",
+      "conclusion": "The normalization fixes the class of solutions for which existence and the two residue assertions are stated.",
+      "definitions": "The source starts its ordinary generating series at degree two. In Lean this means constantCoeff A = 0 together with coeff 1 A = 0.",
+      "dependencies": "Mathlib PowerSeries ℤ supplies the carrier, constantCoeff selects degree zero, and coeff 1 selects degree one.",
+      "hypotheses": "Both zero coefficients are required by the solution predicate used for the witness and as the antecedent for every tested series.",
+      "nonvacuity": "The target independently asserts an existing normalized integer solution. The normalized class in the universal assertion is thus inhabited.",
+      "quantifiers": "The witness and each universally tested series both range over formal power series with integer coefficients.",
+      "scope_and_credit": "The normalization comes from the A392203 FORMULA preamble and OFFSET. Paul D. Hanna is credited for the OEIS entry and its conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first potentially nonzero degree of the outer series is two. The inner series has linear coefficient one by the normalization.",
+      "clause": "formal-substitution-equation",
+      "conclusion": "The defining equality keeps the source equation with A evaluated at x minus A(x) on the left and x squared plus x times A on the right.",
+      "definitions": "X represents the indeterminate. A.subst (X - A) substitutes X - A into the outer series A, and X * A is ordinary series multiplication.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies formal substitution. The zero constant term gives the standard coefficient interpretation.",
+      "hypotheses": "The inner series has zero constant term because both X and A do. This gives the intended formal composition over the integers.",
+      "nonvacuity": "The target asserts existence for the very same predicate that contains the equation. The finite OEIS example illustrates this normalization.",
+      "quantifiers": "For each series satisfying the solution predicate, and for the existential witness, the equation is one equality of entire formal series.",
+      "scope_and_credit": "The defining identity is A392203 FORMULA (1), and the same equation occurs in EXAMPLE. FORMULA (2) through (4) are additional stated identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, coeff 2 selects a(2) and coeff 3 selects a(3). The constant and linear terms remain part of the normalization.",
+      "clause": "ordinary-coefficient",
+      "conclusion": "The residues are taken after extracting the coefficients at degrees 2n and 2n+1, respectively, from the formal series.",
+      "definitions": "The ordinary coefficient a(k) means the coefficient of x to the power k. Lean uses coeff with a natural degree for this operation.",
+      "dependencies": "The Mathlib coeff map for PowerSeries ℤ returns an integer. Its result is the input to integer remainder in both conjuncts.",
+      "hypotheses": "The definition uses integer coefficients throughout. The target reads those coefficients from each normalized solution of the same equation.",
+      "nonvacuity": "The explicit witness ensures that coefficients are read for an actual solution, and the index range includes the first pair of displayed terms.",
+      "quantifiers": "The coefficient convention applies to every degree of A, including the two natural degrees picked by each allowed index n.",
+      "scope_and_credit": "A392203 FORMULA gives the coefficient convention in the ordinary generating series, and EXAMPLE exhibits its first coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is a whole formal series with its degree zero and one coefficients zero, covering all degrees starting at two.",
+      "clause": "existence",
+      "conclusion": "A normalized solution over the integers exists. This is the explicit nonvacuity obligation for the series described by the OEIS entry.",
+      "definitions": "The existential witness must satisfy hannaA392203IsSolution, which combines the two zero coefficients and the formal substitution equality.",
+      "dependencies": "The frozen existence clause uses only PowerSeries ℤ and the solution predicate. The pinned upstream result supplies this same conjunct.",
+      "hypotheses": "The witness is required unconditionally and is subject to the same normalization and equation used in the universal congruence clause.",
+      "nonvacuity": "The independent existential conjunct supplies the witness needed to ensure the universal implication applies to at least one series.",
+      "quantifiers": "The target first existentially quantifies a single integer formal power series. A separate clause universally quantifies over solutions.",
+      "scope_and_credit": "The entry presents a generating series. The frozen target makes existence explicit, and the subsequent TrureTuring result supplies it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted even degree is 2 at n equal to one. The normalization covers degree 0 separately.",
+      "clause": "even-index-congruence",
+      "conclusion": "The even-index value a(2n) has integer remainder 1 modulo 8, the first of the two residue claims in the source comment.",
+      "definitions": "The index 2n is encoded as 2 * n. The coefficient is an integer and remainder modulo positive eight represents the displayed congruence.",
+      "dependencies": "The argument uses the frozen integer coefficient and remainder conventions. The pinned result includes the corresponding even conjunct.",
+      "hypotheses": "The common antecedent is the normalized solution predicate and the common index condition is 1 ≤ n.",
+      "nonvacuity": "The witness conjunct supplies a solution and n equal to one is allowed. A392203 starts with a(2) equal to 1.",
+      "quantifiers": "For every normalized solution A and every natural n at least one, the first conjunct gives the even-index congruence.",
+      "scope_and_credit": "The even subquestion is the first conjunct of A392203 COMMENTS. Credit for the original claim is Hanna and credit for its formal proof is TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted odd degree is 3 at n equal to one. The normalized degree 1 coefficient is zero.",
+      "clause": "odd-index-congruence",
+      "conclusion": "The odd-index coefficient a(2n+1) has integer remainder 3 modulo 8, the second residue claim in the source comment.",
+      "definitions": "The index 2n+1 is encoded as 2 * n + 1. The coefficient is an integer and modulo eight gives the corresponding remainder.",
+      "dependencies": "The argument uses integer coefficients of formal series. The pinned result includes the odd conjunct for the same n as the even one.",
+      "hypotheses": "The same solution predicate and the same lower bound 1 ≤ n apply to this second conjunct for each series.",
+      "nonvacuity": "The witness conjunct supplies a solution and n equal to one is allowed. A392203 displays a(3) equal to 3.",
+      "quantifiers": "For every normalized solution A and every natural n at least one, the second conjunct gives the odd-index congruence.",
+      "scope_and_credit": "The odd subquestion is the second conjunct of A392203 COMMENTS. The combined Lean target and TrureTuring result include it in full.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4e7368bf85545f574e12866a205760f279d2fddbce014e1a8116e5d8f7baf6e",
+  "repository": "lean4human/L4H-20261210-121213-4300-hanna-a392203-congruences-mod-eight",
+  "reviewer_operation": "site-review-cSMOZ1jYpTOdhZHeEX7HU235vCKo6PqWyYiJ1X3ilK4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole A392203 COMMENTS assertion has two conjuncts and one shared bound. The frozen manuscript records both congruences for every normalized solution and the Lean proposition carries the same range and two residues. The FORMULA preamble supplies the ordinary coefficient convention and degree cutoff, and equation (1) supplies the condition on the whole series. Existence makes the entry’s use of a generating series explicit. The other displayed formulas and the related series examples are stated identities and examples. The full frozen mathematical statement is accounted for by the six audited clauses.",
+  "source_digest": "d51595b278d004fcae8a4946263c7b66e3484a45716719115d45260a90e03d2f",
+  "target_id": "proposition"
+}
